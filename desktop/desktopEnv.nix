@@ -24,7 +24,6 @@ with lib;
     gnome-tour
     gnome-weather
   ]) ++ (with pkgs.gnome; [
-    gnome-maps
     cheese # webcam tool
     gnome-music
     epiphany # web browser
