@@ -21,10 +21,10 @@ with lib;
   services.libinput.enable = true;
 
   environment.gnome.excludePackages = (with pkgs; [
-    gnome-photos
     gnome-tour
-    gnome-maps
     gnome-weather
+  ]) ++ (with pkgs.gnome; [
+    gnome-maps
     cheese # webcam tool
     gnome-music
     epiphany # web browser

@@ -19,7 +19,7 @@ with lib;
       mkosi
       kustomize
       gh
-      python312Packages.ansible-core
+      python313Packages.ansible-core
       qemu
       qemu_kvm
       opensc
