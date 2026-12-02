@@ -20,7 +20,6 @@ with lib;
       gcc # for CGO
       direnv
       pkgs.gnomeExtensions.appindicator
-      gcr
       signal-desktop
     ];
   };
