@@ -13,6 +13,7 @@
     curl
     git
     libreoffice
+    mistral-vibe
   ];
 
   programs.direnv.enable = true;
