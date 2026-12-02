@@ -6,6 +6,7 @@
     ./keyring.nix
     ./docker.nix
     ./work.nix
+    ./nterm.nix
   ];
 
   environment.systemPackages = with pkgs; [
