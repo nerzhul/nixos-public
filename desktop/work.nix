@@ -14,7 +14,6 @@ with lib;
     };
   };
   config = mkIf workCfg.enable {
-    services.udev.packages = [ pkgs.yubikey-personalization ];
     services.tailscale.enable = true;
     environment.systemPackages = with pkgs; [
       mkosi
