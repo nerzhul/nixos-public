@@ -24,6 +24,11 @@ let
       glib
     ];
 
+    postInstall = ''
+      install -Dm644 data/nterm.desktop $out/share/applications/nterm.desktop
+      install -Dm644 data/terminal.svg $out/share/icons/hicolor/scalable/apps/nterm.svg
+    '';
+
     meta = with lib; {
       description = "A modern terminal emulator based on GTK4 and VTE";
       homepage = "https://github.com/nerzhul/nterm";
