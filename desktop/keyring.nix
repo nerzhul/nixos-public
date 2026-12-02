@@ -17,8 +17,13 @@ with lib;
   };
 
   services.pcscd.enable = true;
+  services.udev.packages = with pkgs; [ yubikey-personalization libu2f-host ];
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;
   };
+  environment.systemPackages = with pkgs; [
+    yubico-piv-tool
+    yubikey-manager
+  ];
 }
