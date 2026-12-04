@@ -129,6 +129,11 @@
     }];
   };
 
+  # Laptop: require a sudo password. Opts out of the fleet-wide NOPASSWD
+  # rule from default/users.nix (services.nerzhul.sudoPasswordless defaults
+  # to true for servers).
+  services.nerzhul.sudoPasswordless = false;
+
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
