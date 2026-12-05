@@ -3,6 +3,14 @@ let
   cfg = config.services.containerd;
   b64 = import ../util/base64.nix { inherit lib; };
 
+  # Provided by ./kata.nix (imported alongside this module); `or` fallbacks
+  # keep this file evaluable on its own.
+  kataEnabled = config.services.kata-containers.enable or false;
+  kataHandler = config.services.kata-containers.runtimeHandler or "kata";
+  kataFcEnabled = config.services.kata-containers.firecracker.enable or false;
+  kataFcHandler = config.services.kata-containers.firecracker.runtimeHandler or "kata-fc";
+  kataFcPool = config.services.kata-containers.firecracker.devmapperPoolName or "containerd-thinpool";
+
   registryUpstreams = {
     "docker.io" = "https://registry-1.docker.io";
     "ghcr.io" = "https://ghcr.io";
@@ -243,7 +251,44 @@ imports = []
             NoNewKeyring = false
             Root = ""
             ShimCgroup = ""
+${optionalString kataEnabled ''
+      [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.${kataHandler}]
+          runtime_type = 'io.containerd.kata.v2'
+          runtime_path = ""
+          pod_annotations = []
+          container_annotations = []
+          privileged_without_host_devices = true
+          privileged_without_host_devices_all_devices_allowed = false
+          cgroup_writable = false
+          base_runtime_spec = ""
+          cni_conf_dir = ""
+          cni_max_conf_num = 0
+          snapshotter = 'overlayfs'
+          sandboxer = 'podsandbox'
+          io_type = ""
 
+          [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.${kataHandler}.options]
+            ConfigPath = "/etc/kata-containers/configuration.toml"
+''}
+${optionalString kataFcEnabled ''
+      [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.${kataFcHandler}]
+          runtime_type = 'io.containerd.kata-fc.v2'
+          runtime_path = ""
+          pod_annotations = []
+          container_annotations = []
+          privileged_without_host_devices = true
+          privileged_without_host_devices_all_devices_allowed = false
+          cgroup_writable = false
+          base_runtime_spec = ""
+          cni_conf_dir = ""
+          cni_max_conf_num = 0
+          snapshotter = 'devmapper'
+          sandboxer = 'podsandbox'
+          io_type = ""
+
+          [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.${kataFcHandler}.options]
+            ConfigPath = "/etc/kata-containers/configuration-fc.toml"
+''}
     [plugins.'io.containerd.cri.v1.runtime'.cni]
       bin_dir = ""
       bin_dirs = ['/opt/cni/bin']
@@ -305,7 +350,7 @@ imports = []
     disable_connections = false
 
   [plugins.'io.containerd.runtime.v2.task']
-    platforms = ['linux/arm64/v8']
+    platforms = ['${if pkgs.stdenv.hostPlatform.isx86_64 then "linux/amd64" else "linux/arm64/v8"}']
 
   [plugins.'io.containerd.service.v1.diff-service']
     default = ['walking']
@@ -326,8 +371,8 @@ imports = []
     recreate_scratch = false
 
   [plugins.'io.containerd.snapshotter.v1.devmapper']
-    root_path = ""
-    pool_name = ""
+    root_path = "${if kataFcEnabled then "/var/lib/containerd/devmapper" else ""}"
+    pool_name = "${if kataFcEnabled then kataFcPool else ""}"
     base_image_size = ""
     async_remove = false
     discard_blocks = false

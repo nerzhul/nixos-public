@@ -2,6 +2,7 @@
 {
   imports = [
     ./containerd.nix
+    ./kata.nix
     ./kubernetes.nix
     ./kubelet.nix
     ./kube_apiserver.nix
