@@ -37,7 +37,7 @@ let
           capabilities = ["pull", "resolve"]
       '';
 
-  containerd = with pkgs; buildGo126Module rec {
+  containerd = with pkgs; buildGo127Module rec {
     pname = "containerd";
     # renovate: datasource=github-tags depName=containerd/containerd
     version = "2.4.3";
