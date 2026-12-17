@@ -2,7 +2,7 @@
 let
   kubeApiServerCfg = config.services.kubeApiServer;
   # renovate: datasource=github-tags depName=kubernetes/kubernetes
-  version = "v1.37.2";
+  version = "v1.38.0";
 in
 with lib;
 {

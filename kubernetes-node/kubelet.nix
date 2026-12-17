@@ -5,7 +5,7 @@ let
   kubernetes = with pkgs; buildGo126Module rec {
     pname = "kubernetes";
     # renovate: datasource=github-tags depName=kubernetes/kubernetes
-    version = "1.37.2";
+    version = "1.38.0";
 
     # Generate hash like this
     # nix hash to-sri --type sha256 $(nix-prefetch-url --unpack https://github.com/kubernetes/kubernetes/archive/v1.37.2.zip)
@@ -13,7 +13,7 @@ let
       owner = "kubernetes";
       repo = "kubernetes";
       rev = "v${version}";
-      hash = "sha256-Bbyu5hMQTSrvr/kDFHlRnfz5RIR7ecBfTFOGTCffn5c=";
+      hash = "sha256-6ozOr5Ml3HMrfA3YD0Qhfaxw9RvDxdB0eE2Aad3eoUo=";
     };
 
     vendorHash = null;
