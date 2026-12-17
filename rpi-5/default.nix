@@ -27,6 +27,12 @@ let
       kernelPatches = [
         pkgs.kernelPatches.bridge_stp_helper
         pkgs.kernelPatches.request_key_helper
+        # backport of torvalds/linux@10a47fb67340, dropped from nixpkgs as
+        # kernelPatches.tools_128bit_types (NixOS/nixpkgs#592284)
+        {
+          name = "tools-add-128-bit-integer-types-for-aarch64";
+          patch = ./tools-128bit-types.patch;
+        }
       ];
 
       features = {

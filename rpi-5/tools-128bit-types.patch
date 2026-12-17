@@ -1,0 +1,15 @@
+Backport of torvalds/linux@10a47fb67340 ("tools: linux/types.h: Add 128-bit
+integer types for arm64 UAPI structures"). The arm64 UAPI headers use __u128
+since torvalds/linux@d4bf9e0, but this vendored copy of linux/types.h only
+defines it since Linux 7.3; without this, the kernel's own tools fail to
+build against them.
+
+--- a/tools/include/linux/types.h
++++ b/tools/include/linux/types.h
+@@ -24 +24,6 @@
+ } gfp_t;
++#ifdef __SIZEOF_INT128__
++typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
++typedef unsigned __int128 __u128 __attribute__((aligned(16)));
++#endif
++
