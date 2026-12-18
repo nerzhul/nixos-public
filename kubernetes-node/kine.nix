@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 let
   # renovate: datasource=docker depName=rancher/kine
-  version = "v0.14.14";
+  version = "v0.18.0";
   # renovate: datasource=docker depName=library/postgres
   version-postgres = "17.11";
   kineCfg = config.services.kine;
@@ -96,7 +96,7 @@ with lib;
         priorityClassName: system-cluster-critical
         containers:
           - name: kine
-            image: docker.io/rancher/kine:${version}
+            image: ghcr.io/k3s-io/kine:${version}
             command:
               - kine
               - "-endpoint=postgres://${kineCfg.pgUser}:${kineCfg.pgPassword}@localhost:5432/${kineCfg.pgDatabase}?sslmode=disable"
